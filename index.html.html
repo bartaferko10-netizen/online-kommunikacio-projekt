@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valaki épp most posztolta a kínos képedet – Online veszélyek</title>
+<style>
+:root{--bg:#020a04;--card:rgba(2,18,8,.9);--tx:#c9ffd6;--mu:#74c98c;--ac:#00ff41;--ac2:rgba(0,255,65,.1);--bd:#0c6b25;--ok:#00ff41;--bad:#ff4d6d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Courier New",ui-monospace,Menlo,monospace;overflow-x:hidden}
+#rain{position:fixed;inset:0;width:100%;height:100%;opacity:.4;z-index:0;pointer-events:none}
+header,nav,main,footer{position:relative;z-index:1}
+#prog{position:fixed;top:0;left:0;height:4px;width:0;background:var(--ac);box-shadow:0 0 12px var(--ac);z-index:60}
+header{text-align:center;padding:64px 18px 44px}
+.kick{color:var(--ac);letter-spacing:.2em;font-size:.9rem;margin-bottom:14px}
+h1.gl{position:relative;margin:0 auto;max-width:1000px;font-size:clamp(2.3rem,9vw,5.6rem);line-height:1.05;font-weight:900;color:var(--ac);text-shadow:0 0 18px rgba(0,255,65,.7);animation:flick 5s infinite}
+h1.gl::before,h1.gl::after{content:attr(data-text);position:absolute;inset:0;overflow:hidden}
+h1.gl::before{color:#ff2e63;transform:translate(3px,0);clip-path:inset(0 0 60% 0);animation:g1 3s infinite steps(1)}
+h1.gl::after{color:#08f7fe;transform:translate(-3px,0);clip-path:inset(60% 0 0 0);animation:g2 2.5s infinite steps(1)}
+@keyframes g1{0%,90%{clip-path:inset(0 0 100% 0)}92%{clip-path:inset(10% 0 55% 0)}96%{clip-path:inset(40% 0 30% 0)}}
+@keyframes g2{0%,85%{clip-path:inset(100% 0 0 0)}88%{clip-path:inset(60% 0 10% 0)}94%{clip-path:inset(20% 0 60% 0)}}
+@keyframes flick{0%,95%,100%{opacity:1}96%{opacity:.7}98%{opacity:.9}}
+.sub{max-width:700px;margin:22px auto 0;min-height:4.8em;color:var(--tx);font-size:1.05rem}
+.cur{display:inline-block;width:9px;height:1.05em;background:var(--ac);vertical-align:-3px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.auth{margin-top:16px;display:inline-block;border:1px solid var(--bd);background:var(--ac2);padding:7px 18px;border-radius:6px;font-size:.92rem}
+.stats{display:flex;gap:26px;justify-content:center;margin-top:24px;flex-wrap:wrap}.stats b{display:block;font-size:2rem;color:var(--ac)}.stats span{font-size:.8rem;color:var(--mu)}
+nav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 10px;background:rgba(2,10,4,.92);border-bottom:1px solid var(--bd);backdrop-filter:blur(6px)}
+nav a{color:var(--ac);text-decoration:none;padding:5px 13px;border:1px solid var(--bd);border-radius:4px;font-size:.9rem;transition:.2s}
+nav a:hover,nav a.on{background:var(--ac);color:#000;box-shadow:0 0 14px var(--ac)}
+main{max-width:980px;margin:0 auto;padding:10px 16px 60px}
+section{margin:46px 0}h2{font-size:1.6rem;margin:0 0 6px;color:var(--ac)}h2 small{font-size:.9rem;color:var(--mu);font-weight:400}h3{margin:18px 0 8px;color:var(--ac)}
+.lead{color:var(--mu);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:15px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card h3{margin:0 0 6px;font-size:1.02rem}
+.hv:hover{transform:translateY(-6px);border-color:var(--ac);box-shadow:0 0 22px rgba(0,255,65,.35)}
+.ic{font-size:1.8rem;display:inline-block;transition:.3s}.card:hover .ic{transform:scale(1.25) rotate(-10deg)}
+.rv{opacity:0;transform:translate(var(--rx,0),var(--ry,40px));transition:opacity .8s,transform .8s cubic-bezier(.2,.9,.3,1)}.rv.in{opacity:1;transform:none}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:700px;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:9px 10px;text-align:left;vertical-align:top;font-size:.88rem}th{background:var(--ac2);color:var(--ac)}tbody tr:hover{background:var(--ac2)}
+a{color:var(--ac)}
+button{font:inherit;cursor:pointer;border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:4px;padding:7px 14px;transition:.2s}
+button:hover{background:var(--ac);color:#000;box-shadow:0 0 12px var(--ac)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button.on{background:var(--ac);color:#000}
+.pn{display:none}.pn.on{display:block;animation:tin .5s}@keyframes tin{from{opacity:0;transform:translateX(40px)}}
+.q{margin:14px 0}.q b{display:block}.opts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.opts button{text-align:left;border-color:var(--bd);color:var(--tx)}
+.opts button.right{border-color:var(--ok);background:var(--ac2);box-shadow:0 0 12px var(--ok);animation:pulse .5s}.opts button.wrong{border-color:var(--bad);color:var(--bad);animation:shake .4s}
+@keyframes pulse{50%{transform:scale(1.03)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{font-size:.88rem;color:var(--mu);margin-top:4px}
+#tl{position:sticky;top:60px;z-index:5;background:var(--card);border:1px solid var(--ac);padding:7px 12px;border-radius:6px;margin-bottom:12px;color:var(--ac)}
+input[type=password]{width:100%;padding:10px;border-radius:4px;border:1px solid var(--bd);background:#000;color:var(--ac);font:inherit}
+.bar{height:10px;border:1px solid var(--bd);margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--bad);transition:.4s}
+label.ck{display:block;margin:6px 0}
+.mo{position:fixed;inset:0;background:rgba(0,8,2,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:100;overflow:hidden}
+.mo.show{display:flex;animation:fade .25s}
+.md{background:#010d05;border:1px solid var(--ac);border-radius:8px;max-width:560px;width:100%;max-height:86vh;overflow:auto;box-shadow:0 0 40px rgba(0,255,65,.45);animation:fly .7s cubic-bezier(.2,1.2,.35,1)}
+@keyframes fade{from{opacity:0}}@keyframes fly{from{opacity:0;transform:translate(var(--fx),var(--fy)) scale(.7) rotate(var(--fr,0deg))}}
+.tb{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--bd);background:var(--ac2);font-size:.82rem;color:var(--mu);position:sticky;top:0}
+.tb i{width:11px;height:11px;border-radius:50%;background:#ff5f56}.tb i:nth-child(2){background:#ffbd2e}.tb i:nth-child(3){background:#27c93f}
+.mb{padding:18px}.mb h3{margin:0 0 8px;font-size:1.3rem}.mb ul{padding-left:20px}.mb li{animation:sl .5s both}.mb li:nth-child(2){animation-delay:.12s}.mb li:nth-child(3){animation-delay:.24s}.mb li:nth-child(4){animation-delay:.36s}
+@keyframes sl{from{opacity:0;transform:translateX(-22px)}}
+.ex{border-left:3px solid var(--ac);background:var(--ac2);padding:9px 12px;font-size:.92rem;margin:10px 0}
+footer{text-align:center;color:var(--mu);font-size:.85rem;padding:24px 18px 40px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas><div id="prog"></div>
+<header>
+<div class="kick">&gt; MINDENNAPI HELYZET_</div>
+<h1 class="gl" data-text="Valaki épp most posztolta a kínos képedet. Te mit tennél?">Valaki épp most posztolta a kínos képedet. Te mit tennél?</h1>
+<p class="sub"><span id="ty"></span><span class="cur"></span></p>
+<div class="auth">Készítették: <b>Barta Ferenc</b> és <b>Mikesz Milán</b> · Osztály: <b>11/2</b></div>
+<div class="stats"><div><b id="s1">0</b><span>tananyag-modul</span></div><div><b id="s2">0</b><span>kvízkérdés</span></div><div><b id="s3">0</b><span>forrás</span></div></div>
+</header>
+<nav id="nav"><a href="#problema">1. Probléma</a><a href="#kutatas">2. Források</a><a href="#produktum">3. Produktum</a><a href="#ai">4. AI-használat</a></nav>
+<main>
+
+<section id="problema" class="rv">
+<h2>1. A probléma megfogalmazása</h2>
+<p class="lead">Kinek? Mit? Milyen céllal?</p>
+<div class="grid">
+<div class="card hv rv"><div class="ic">👥</div><h3>Kinek?</h3><p>A 13–18 éves, közösségi oldalakat, chat-alkalmazásokat és játékokat naponta használó fiataloknak (általános iskola felső tagozat és középiskola).</p></div>
+<div class="card hv rv"><div class="ic">💬</div><h3>Mit?</h3><p>Az online kommunikáció három, egymással összefüggő veszélyét: a személyiségi jogok megsértését (képmás, magánélet), az adatbiztonsági kockázatokat (jelszavak, adathalászat) és az identitás védelmét (azonosságlopás, hamis profilok).</p></div>
+<div class="card hv rv"><div class="ic">🎯</div><h3>Milyen céllal?</h3><p>Hogy a fiatalok felismerjék a veszélyeket, tudatosabban osszanak meg információt, és tudják, mit tegyenek, ha baj történik.</p></div>
+</div>
+<div class="card rv" style="margin-top:14px;background:var(--ac2)"><b>A három téma kapcsolata:</b> amit megosztunk (személyes adat, kép) → ahhoz hozzáférhetnek mások (adatbiztonság) → visszaélhetnek vele a nevünkben (identitáslopás), és ez sérti a személyiségi jogainkat. A veszélyek egymásra épülnek, egy „ártatlan” poszt is láncreakciót indíthat el.</div>
+</section>
+
+<section id="kutatas" class="rv">
+<h2>2. Kutató- és gyűjtőmunka</h2>
+<p class="lead">Felhasznált források: cím, szerző, forrás, letöltés ideje, tartalom és értékelés.</p>
+<div class="w"><table>
+<thead><tr><th>#</th><th>Cím</th><th>Szerző / kiadó</th><th>Forrás (webcím)</th><th>Letöltés ideje</th><th>Rövid tartalom és értékelés</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Nemzeti Adatvédelmi és Információszabadság Hatóság – tájékoztató anyagok</td><td>NAIH</td><td><a href="https://naih.hu" target="_blank" rel="noopener">naih.hu</a></td><td>2026. nov. 28.</td><td>A hivatalos adatvédelmi hatóság útmutatói az adatkezelésről és a jogainkról. Nagyon megbízható, közvetlenül kapcsolódik a témához.</td></tr>
+<tr><td>2</td><td>Biztonságos Internet programok és anyagok</td><td>Magyar Telekom</td><td><a href="https://biztonsagosinternet.hu" target="_blank" rel="noopener">biztonsagosinternet.hu</a></td><td>2026. nov. 30.</td><td>Fiataloknak és szülőknek szóló tanácsok (kiberbullying, adathalászat, jelszavak). Közérthető, korosztályhoz illő.</td></tr>
+<tr><td>3</td><td>Az általános adatvédelmi rendelet (GDPR), (EU) 2016/679</td><td>Európai Unió</td><td><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=hu" target="_blank" rel="noopener">eur-lex.europa.eu</a></td><td>2026. dec. 1.</td><td>A személyes adatok védelmének alapszabálya. Jogi nyelvezetű, de hiteles; a fogalmak és jogok (pl. törlés joga) innen származnak.</td></tr>
+<tr><td>4</td><td>2013. évi V. törvény a Polgári Törvénykönyvről (személyiségi jogok)</td><td>Magyar Országgyűlés</td><td><a href="https://net.jogtar.hu" target="_blank" rel="noopener">net.jogtar.hu</a></td><td>2026. dec. 3.</td><td>A képmáshoz, a magánélethez és a jó hírnévhez fűződő jogok szabályozása. Hiteles alapforrás a személyiségi jogokhoz.</td></tr>
+<tr><td>5</td><td>Internet Hotline – tartalmak bejelentése</td><td>Nemzeti Média- és Hírközlési Hatóság (NMHH)</td><td><a href="https://internethotline.hu" target="_blank" rel="noopener">internethotline.hu</a></td><td>2026. dec. 3.</td><td>Itt lehet bejelenteni a káros vagy jogsértő online tartalmakat. Hivatalos, a „mit tegyek, ha baj történt” részhez hasznos.</td></tr>
+<tr><td>6</td><td>Kék Vonal Gyermekkrízis Alapítvány – 116-111 segélyvonal</td><td>Kék Vonal Gyermekkrízis Alapítvány</td><td><a href="https://kek-vonal.hu" target="_blank" rel="noopener">kek-vonal.hu</a></td><td>2026. dec. 5.</td><td>Segítség gyerekeknek és fiataloknak, pl. zaklatás esetén. Megbízható, a bajba jutottak számára nyújt támpontot.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="produktum">
+<h2 class="rv">3. A produktum <small>// tananyag, eszközök, kvízek</small></h2>
+<h3 class="rv">&gt; Tananyag: kattints egy modulra!</h3>
+<div class="grid" id="mods"></div>
+
+<h3 class="rv">&gt; Önellenőrző eszközök</h3>
+<div class="grid">
+<div class="card rv"><h3>🔐 Jelszóerősség-próba</h3>
+<p style="margin-top:0;color:var(--mu);font-size:.88rem">Nem megy sehova, csak a böngésződben marad. Ne írd be a valódi jelszavadat!</p>
+<input type="password" id="pw" placeholder="Próbálj ki egy példajelszót" autocomplete="off">
+<div class="bar"><i id="pb"></i></div><div class="fb" id="pt">Írj be valamit.</div></div>
+<div class="card rv"><h3>✅ Poszt előtti ellenőrzőlista</h3>
+<label class="ck"><input type="checkbox" class="cl"> Mindenki beleegyezett, aki látszik a képen?</label>
+<label class="ck"><input type="checkbox" class="cl"> Nincs rajta lakcím, iskola, rendszám?</label>
+<label class="ck"><input type="checkbox" class="cl"> Ki van kapcsolva a pontos helymegosztás?</label>
+<label class="ck"><input type="checkbox" class="cl"> Elmondanám a tanáromnak is?</label>
+<label class="ck"><input type="checkbox" class="cl"> 10 év múlva is vállalnám?</label>
+<div class="fb" id="clr"></div></div>
+</div>
+
+<h3 class="rv">&gt; Kvízközpont</h3>
+<div class="card rv"><div id="tl"></div><div class="tabs" id="tabs"></div><div id="pans"></div></div>
+</section>
+
+<section id="ai" class="rv">
+<h2>4. AI-használat feltüntetése</h2>
+<div class="w"><table>
+<thead><tr><th>AI-eszköz</th><th>A projekt melyik részéhez?</th><th>Mit hoztunk létre vele?</th></tr></thead>
+<tbody><tr><td>Claude (Anthropic)</td><td>3. szakasz: produktum (a weboldal elkészítése)</td><td>A weboldal vázát, a tananyag és a kvízkérdések tervezetét, az animációkat és a felugró ablakokat Claude segítségével készítettük el. A szövegeket átnéztük és a forrásokkal egyeztettük.</td></tr></tbody></table></div>
+<p class="fb">A projekt során kizárólag a Claude nevű AI-eszközt használtuk, más AI-eszközt nem.</p>
+</section>
+</main>
+<footer>Iskolai projektmunka – Online kommunikáció, e-világ · Készítették: Barta Ferenc és Mikesz Milán, 11/2</footer>
+<div class="mo" id="mo"><div class="md" id="md"></div></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* mátrix eső */
+var cv=$('rain'),cx=cv.getContext('2d'),cols,dr,CH='アイウエオカキクケコ01ABCDEF$#%&<>{}アサシスセソ';
+function rs(){cv.width=innerWidth;cv.height=innerHeight;cols=Math.floor(cv.width/16);dr=[];for(var i=0;i<cols;i++)dr.push(Math.random()*cv.height/16)}
+rs();addEventListener('resize',rs);
+if(!RM)setInterval(function(){cx.fillStyle='rgba(2,10,4,.12)';cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle='#00ff41';cx.font='14px monospace';
+for(var i=0;i<cols;i++){cx.fillText(CH.charAt(Math.floor(Math.random()*CH.length)),i*16,dr[i]*16);if(dr[i]*16>cv.height&&Math.random()>.975)dr[i]=0;dr[i]++}},60);
+/* gépelés */
+var T='A mindennapi chatek, posztok és játékok közben könnyen kiadunk magunkról olyat, amit később nem tudunk visszavonni. Ez az oldal megmutatja a veszélyeket és azt, hogyan védekezz ellenük.',ti=0;
+(function tp(){$('ty').textContent=T.slice(0,ti++);if(ti<=T.length)setTimeout(tp,22)})();
+/* görgetés */
+var pr=$('prog');
+function sc(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;pr.style.width=(m>0?h.scrollTop/m*100:0)+'%';
+var c='';document.querySelectorAll('section').forEach(function(s){if(s.getBoundingClientRect().top<160)c=s.id});
+document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+c)})}
+addEventListener('scroll',sc,{passive:true});sc();
+/* tananyag */
+var D=[
+['📸','Személyiségi jogok','Az ember képmása, hangja, magánélete és jó hírneve törvényi védelmet élvez (Ptk.). Rólad is csak a hozzájárulásoddal lehet képet készíteni és nyilvánosságra hozni, és ez fordítva is igaz.',['Posztolás előtt kérj engedélyt, ha más is látszik a képen.','Privát üzenetet, hangüzenetet ne oszd tovább a küldő beleegyezése nélkül.','A jogsértésért sérelemdíj járhat, tehát pénzben is számon kérhető.','A nyilvános oldalra feltett kép sem „szabad préda”: a szerzői és személyiségi jogok maradnak.'],'Példa: egy osztálykiránduláson kínos képet készítesz valakiről, és kirakod a csoportba. Ez a képmáshoz való jogát sértheti, és bántó is.'],
+['🔑','Jelszavak és fiókbiztonság','A jelszó a digitális kulcsod. Ha valaki megszerzi, a nevedben írhat, vásárolhat, és hozzáfér a privát üzeneteidhez.',['Használj hosszú jelmondatot (több szó, számok, jelek), ne rövid, kitalálható szót.','Minden fiókhoz más jelszó kell; segít a jelszókezelő alkalmazás.','Kapcsold be a kétlépcsős azonosítást (SMS, hitelesítő app).','A jelszavadat ne add meg senkinek, a barátnak sem.'],'Példa: ugyanazt a jelszót használod a játékhoz és az e-mailhez. A játék adatbázisa kiszivárog, és az e-mail-fiókod is veszélybe kerül.'],
+['🎣','Adathalászat (phishing)','Az adathalász hamis üzenettel, e-maillel vagy weboldallal próbálja kicsalni a jelszavadat, bankkártyaadatodat vagy kódjaidat.',['Gyanús jel: sürgetés, fenyegetés („24 órán belül letiltjuk”), nyeremény.','Nézd meg a webcímet: hasonló, de eltérő név a csalás jele lehet.','A hitelesítő kódot (SMS-ben, appban) soha ne mondd meg senkinek.','Ha bizonytalan vagy, ne a linken lépj be, hanem a hivatalos appban vagy oldalon.'],'Példa: „Csomagod nem érkezett meg, fizess 300 Ft-ot itt.” A link hamis oldalra visz, ahol kártyaadatot kérnek.'],
+['🪪','Identitáslopás és hamis profilok','Identitáslopás, ha valaki a nevedben, a képeiddel vagy a fiókodon keresztül lép fel. Ezzel csalhat, rágalmazhat vagy az ismerőseidet átverheti.',['Állítsd privátra a profilod, és csak ismerősöket fogadj el.','Ne ossz meg iskolát, lakcímet, születési dátumot, élő helyzetet.','Hamis profilt jelents az oldalon, és szólj az ismerőseidnek is.','Ha fiókot átvették, azonnal változtass jelszót, és jelentkeztess ki minden eszközről.'],'Példa: valaki a te fotóddal és neveddel ír a rokonaidnak, és pénzt kér. Szólj nekik, és jelentsd a profilt.'],
+['👣','Digitális lábnyom és adatvédelem','Minden poszt, komment, keresés és beállítás nyomot hagy, ez a digitális lábnyomod. Egy része évek múlva is megtalálható.',['A GDPR szerint bizonyos esetekben kérheted az adataid törlését („elfeledtetéshez való jog”).','A törölt poszt sem biztos, hogy eltűnik: más már elmentette, képernyőképet készített.','Az adatkezelési tájékoztató elolvasása nélkül ne fogadj el mindent.','16 év alatt bizonyos online szolgáltatásokhoz a szülő hozzájárulása is kellhet.'],'Példa: egy tinédzserként írt sértő komment évek múlva előkerül egy állásinterjún vagy egy felvételin.'],
+['💔','Kiberbullying (online zaklatás)','Az online zaklatás sértegetés, kiközösítés, gúnyolódás vagy megalázó tartalom terjesztése digitális eszközökkel. Nem „csak vicc”, és bizonyos esetekben bűncselekmény is lehet.',['Ne válaszolj a zaklatónak, ne vegyél részt a közös gúnyolódásban.','Készíts képernyőképet, mentsd a bizonyítékot, majd blokkold a zaklatót.','Szólj felnőttnek, és jelentsd az oldalon vagy az Internet Hotline-on.','Szemtanúként is segíthetsz: állj ki az áldozat mellett, és jelents.'],'Példa: egy osztályos csoportban folyamatosan gúnyolnak valakit. Aki hallgat vagy lájkol, szintén erősíti a zaklatást.'],
+['🤖','Deepfake és hamis tartalmak','A deepfake mesterséges intelligenciával készült hamis kép, hang vagy videó, amely valós személynek mutat valamit, amit nem mondott vagy tett.',['Ellenőrizd a forrást: ki tette közzé először, megbízható-e?','Gyanús jel: furcsa arcélek, kezek, hang és szájmozgás eltérése.','Mások arcával készült hamis tartalom jogsértő és ártalmas lehet.','Gyanús „ismerősi” hangüzenetnél hívd vissza az illetőt egy ismert számon.'],'Példa: egy „híresség” videóban nyereményjátékot hirdet. Valójában hamis videó, amely csalásra szolgál.'],
+['📍','Képek, metaadatok, helymegosztás','A fotókban és az appokban elrejtett adatok (pl. hely, idő) elárulhatják, hol vagy, hol laksz, vagy mikor nem vagy otthon.',['Kapcsold ki a pontos helymegosztást, ahol nincs rá szükség.','Nézd át a háttért posztolás előtt: utcatábla, rendszám, iskolalogó.','A nyaralós képet inkább hazaérkezés után tedd ki.','Az élő helymegosztást csak megbízható személlyel, ideiglenesen használd.'],'Példa: a hétvégi „élő” posztokból látszik, hogy a család nincs otthon, és hol laktok.'],
+['🎮','Játékok, csalások, ismeretlen „barátok”','A játékokban és közösségi oldalakon ismeretlenek is kapcsolatba léphetnek veled. Nem mindenki az, akinek mondja magát.',['„Ingyen skin” vagy játékpénz ellenében soha ne adj meg jelszót, kódot.','Ha egy ismeretlen titkot kér, képet kér vagy találkozót javasol, szólj felnőttnek.','Ne küldj magadról privát képet senkinek, mert bármikor továbbadhatják.','Jelents és blokkolj minden zaklató vagy gyanús felhasználót.'],'Példa: valaki kortársnak mondja magát, és azt kéri, hogy a szüleid ne tudjanak a beszélgetésetekről. Ez veszélyjel, szólj felnőttnek.'],
+['🚨','Mit tegyek, ha baj történt?','Nem vagy egyedül, és nem te vagy a hibás. A gyors lépések sokat segítenek.',['Ne válaszolj a támadónak, készíts képernyőképet a bizonyítékról.','Szólj egy megbízható felnőttnek: szülőnek, tanárnak, iskolai segítőnek.','Jelentsd a tartalmat az oldalon vagy az Internet Hotline-on, és blokkold a felhasználót.','Jelszólopásnál változtass jelszót; segítséget kérhetsz a 116-111-es számon.'],'']];
+var FX=[['0','-110vh'],['110vw','0'],['0','110vh'],['-110vw','0'],['110vw','-110vh'],['-110vw','110vh'],['110vw','110vh'],['-110vw','-110vh'],['0','-110vh','8deg'],['110vw','0','-8deg']];
+var mo=$('mo'),md=$('md'),mods=$('mods');
+function cl(){mo.classList.remove('show')}
+D.forEach(function(d,i){var c=document.createElement('div');c.className='card hv rv';c.style.cursor='pointer';
+c.innerHTML='<div class="ic"></div><h3></h3><p style="font-size:.88rem;margin:0;color:var(--mu)"></p><small style="color:var(--ac)">&gt; megnyitás</small>';
+c.children[0].textContent=d[0];c.children[1].textContent=d[1];c.children[2].textContent=d[2].slice(0,70)+'…';
+c.onclick=function(){var f=FX[i%FX.length];md.style.setProperty('--fx',f[0]);md.style.setProperty('--fy',f[1]);md.style.setProperty('--fr',f[2]||'0deg');
+md.innerHTML='';var tb=document.createElement('div');tb.className='tb';tb.innerHTML='<i></i><i></i><i></i>';var tt=document.createElement('span');tt.textContent=' ~/modul_'+(i+1)+'.sh';tb.appendChild(tt);md.appendChild(tb);
+var b=document.createElement('div');b.className='mb';var h=document.createElement('h3');h.textContent=d[0]+' '+d[1];b.appendChild(h);
+var p=document.createElement('p');p.textContent=d[2];b.appendChild(p);var u=document.createElement('ul');d[3].forEach(function(x){var li=document.createElement('li');li.textContent=x;u.appendChild(li)});b.appendChild(u);
+if(d[4]){var e=document.createElement('div');e.className='ex';e.textContent=d[4];b.appendChild(e)}
+var x=document.createElement('button');x.textContent='[ bezárás ]';x.onclick=cl;b.appendChild(x);md.appendChild(b);mo.classList.add('show')};
+mods.appendChild(c)});
+mo.onclick=function(e){if(e.target===mo)cl()};addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
+/* jelszó, lista */
+var pw=$('pw'),pb=$('pb'),pt=$('pt');
+pw.addEventListener('input',function(){var v=pw.value,s=0;
+if(v.length>=8)s++;if(v.length>=12)s++;if(/[a-z]/.test(v)&&/[A-Z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+var L=['Nagyon gyenge','Gyenge','Közepes','Elfogadható','Erős','Nagyon erős'];
+if(!v){pb.style.width='0';pt.textContent='Írj be valamit.';return}
+pb.style.width=(s/5*100)+'%';pb.style.background=s<3?'var(--bad)':'var(--ok)';pt.textContent=L[s]+' – a hosszú, több szóból álló jelmondat a legjobb.'});
+var ck=document.querySelectorAll('.cl'),cr=$('clr');
+function up(){var n=0;ck.forEach(function(c){if(c.checked)n++});cr.textContent=n===ck.length?'Rendben, nyugodtan posztolhatsz! 👍':(n+' / '+ck.length+' – ha valamire nem igen a válasz, gondold át még egyszer.')}
+ck.forEach(function(c){c.addEventListener('change',up)});up();
+/* kvízek: [kérdés,[opciók],jó,magyarázat] */
+var QZ=[
+{n:'⚖️ Jogok',q:[
+['Kinek a hozzájárulása kell általában a képmás nyilvános megosztásához?',['Csak a fotósé','A képen látható személyé','Bárkié, ha nyilvános az oldal'],1,'A képmás felhasználásához az érintett hozzájárulása szükséges.'],
+['Mit jelent a sérelemdíj?',['Pénzbeli kompenzáció a személyiségi jog megsértéséért','Egy adó a posztolásra','Jutalom a posztolónak'],0,'A bíróság sérelemdíjat ítélhet meg a jogsértéssel okozott sérelemért.'],
+['A privát csoportchatben kapott üzenettel mit tehetsz?',['Szabadon továbbküldöm','Nem küldöm tovább a küldő beleegyezése nélkül','Csak ha vicces'],1,'A magánélet védelme a privát üzenetekre is vonatkozik.'],
+['Engedély nélkül kikerült rólad egy kép. Mi az első lépés?',['Bosszúból kirakok egy képet a másikról','Kérem a törlést a feltöltőtől, és jelentem az oldalon','Semmi, úgysem lehet tenni ellene'],1,'Kérheted a törlést, jelentheted, és súlyosabb esetben jogi lépés is lehetséges.'],
+['Csoportképen sokan vannak. Posztolás előtt...',['elég, ha én jól nézek ki','érdemes megkérdezni a többieket is','a szűrő megszünteti a jogokat'],1,'Mindenkinek joga van a képmásához.']]},
+{n:'🔑 Jelszó és phishing',q:[
+['Melyik a legerősebb jelszó?',['Kutya123','Jelszo2024!','Piros-biciklivel-mentem-a-tohoz-7'],2,'A hosszú jelmondat nehezen törhető.'],
+['Több fiókhoz ugyanazt a jelszót használod. Ez...',['kényelmes és biztonságos','veszélyes: egy kiszivárgás mindet érinti','csak játéknál baj'],1,'Ha egy fiók jelszava kiszivárog, a többi is veszélybe kerül.'],
+['Mi segít, ha a jelszavad kiszivárog?',['Kétlépcsős azonosítás','Semmi','A jelszó megosztása a barátokkal'],0,'A második lépés nélkül a jelszó önmagában nem elég a belépéshez.'],
+['Melyik adathalász jel?',['Sürgetés, fenyegetés és eltérő webcím','Szép dizájn','A levél a nevemen szólít'],0,'A nyomásgyakorlás és a gyanús cím tipikus.'],
+['Ismeretlen linken bankkártyaadatot kérnek. Mit teszel?',['Megadom, ha szép az oldal','Nem adom meg, a bank hivatalos appjában ellenőrzöm','Válaszolok a feladónak'],1,'Mindig a hivatalos csatornán ellenőrizz.']]},
+{n:'🪪 Identitás és lábnyom',q:[
+['Mi az a digitális lábnyom?',['Az online hagyott nyomaim összessége','A cipőméretem','A böngésző neve'],0,'Posztok, kommentek, keresések és adatok mind hozzátartoznak.'],
+['Hamis profil készült a nevedben. Mit teszel?',['Hagyom','Jelentem az oldalon, és szólok az ismerőseimnek','Pénzt küldök'],1,'A jelentés és az ismerősök tájékoztatása a helyes lépés.'],
+['Melyik profilbeállítás jobb?',['Mindenki látja','Privát, ellenőrzött ismerősökkel','Nincs jelentősége'],1,'A privát profil csökkenti a visszaélés esélyét.'],
+['A GDPR alapján mit kérhetsz?',['Bizonyos esetekben az adataid törlését','Semmit','Csak a tanár kérhet'],0,'Ez az elfeledtetéshez való jog.'],
+['Melyiket NE oszd meg nyilvánosan?',['Kedvenc zenéd','Az iskolád neve és az órarended','Kedvenc filmed'],1,'Ebből megtudható, hol vagy napközben.']]},
+{n:'🤖 Új veszélyek',q:[
+['Mi a deepfake?',['AI-val készült hamis kép, hang vagy videó','Egy vírus','Egy játék'],0,'Valós személyről hamis tartalmat mutat.'],
+['Egy fotó helycímkével...',['teljesen ártalmatlan','elárulhatja, hol vagy vagy laksz','magától törlődik'],1,'A helyadat veszélyes lehet.'],
+['Egy játékban „ingyen skin”-ért jelszót kérnek. Mit teszel?',['Megadom','Nem adom meg, ez csalás','Csak a barátomnak adom'],1,'Játékpénzért cserébe senki sem kérhet jelszót.'],
+['Egy online ismerős titkot kér, és találkozni szeretne. Mit teszel?',['Titokban találkozom vele','Szólok felnőttnek, és megszakítom a kapcsolatot','Küldök neki képeket'],1,'A titoktartásra kérés és a találkozó szervezése veszélyjel.'],
+['Nyilvános wifi-n mit érdemes kerülni?',['Banki belépést és érzékeny adatokat','A híreket','A zenehallgatást'],0,'Érzékeny adatokhoz inkább mobilnetet használj.']]},
+{n:'🕵️ Csalásvadász',q:[
+['„Magyar Posta: csomagja nem érkezett meg, fizessen 300 Ft-ot: posta-dij-fizet.top”',['Csalás','Valódi'],0,'Eltérő, gyanús webcím, és pénzt kérnek.'],
+['„A streaming-fiókját 2 órán belül letiltjuk, ha nem erősíti meg a kártyaadatait.”',['Csalás','Valódi'],0,'Sürgetés és adatkérés: tipikus adathalászat.'],
+['Kód érkezik SMS-ben, miután te próbáltál belépni a fiókodba.',['Csalás','Valódi'],1,'Ha te kezdeményezted, valódi, de a kódot senkinek ne add meg.'],
+['„Szia, itt Dani, új számom van, tudsz 20 ezret átutalni? Holnap visszaadom.”',['Csalás','Valódi'],0,'Ellenőrizd az illetőt egy ismert számon, mielőtt pénzt küldesz.'],
+['Értesítés a bank appjában arról, hogy te magad változtattál jelszót.',['Csalás','Valódi'],1,'Ha te végezted a műveletet, ez valódi értesítés.'],
+['„Nyertél egy telefont! Add meg a címed és a kártyaszámod a szállításhoz.”',['Csalás','Valódi'],0,'Nyereményért senki sem kér kártyaszámot.']]},
+{n:'✔️ Igaz vagy hamis',q:[
+['A nyilvános oldalon lévő kép bárki számára szabadon felhasználható.',['Igaz','Hamis'],1,'A személyiségi és szerzői jogok akkor is érvényesek.'],
+['A privát üzenetek továbbküldése is sértheti a másik jogait.',['Igaz','Hamis'],0,'A magánélet védelme erre is kiterjed.'],
+['A kétlépcsős azonosítás sokat növeli a fiók biztonságát.',['Igaz','Hamis'],0,'Jelszólopás esetén is megvédhet.'],
+['A jelszavamat nyugodtan megoszthatom a barátaimmal.',['Igaz','Hamis'],1,'A jelszó csak a tiéd.'],
+['A hamis profil jelentése segíthet megállítani a visszaélést.',['Igaz','Hamis'],0,'Az oldal üzemeltetője törölheti a profilt.'],
+['A törölt poszt biztosan eltűnik mindenhonnan.',['Igaz','Hamis'],1,'Más elmentheti vagy képernyőképet készíthet róla.'],
+['Az AI-val készült hamis videó mindig felismerhető első ránézésre.',['Igaz','Hamis'],1,'Egyre meggyőzőbbek, ezért a forrást is ellenőrizni kell.'],
+['Zaklatás esetén érdemes képernyőképet készíteni a bizonyításhoz.',['Igaz','Hamis'],0,'A bizonyíték segít a bejelentésben.']]}];
+var tot=0,ans=0,okc=0,tl=$('tl'),tabs=$('tabs'),pans=$('pans');
+QZ.forEach(function(z){tot+=z.q.length});
+function tally(){tl.textContent='> pontszám: '+okc+' / '+tot+'  |  megválaszolt: '+ans+' / '+tot+(ans===tot?(okc>=tot*.85?'  | profi vagy! 🎉':okc>=tot*.6?'  | jó munka! 👍':'  | nézd át a tananyagot, és próbáld újra!'):'')}
+function mkq(host,x,i){var d=document.createElement('div');d.className='q';var p=document.createElement('b');p.textContent=(i+1)+'. '+x[0];d.appendChild(p);
+var o=document.createElement('div');o.className='opts';var f=document.createElement('div');f.className='fb';
+x[1].forEach(function(t,j){var b=document.createElement('button');b.textContent=t;
+b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;ans++;
+if(j===x[2]){b.className='right';okc++;f.textContent='Helyes! '+x[3]}else{b.className='wrong';o.children[x[2]].className='right';f.textContent='Nem egészen. '+x[3]}tally()};o.appendChild(b)});
+d.appendChild(o);d.appendChild(f);host.appendChild(d)}
+QZ.forEach(function(z,k){var b=document.createElement('button');b.textContent=z.n;tabs.appendChild(b);
+var pn=document.createElement('div');pn.className='pn';z.q.forEach(function(x,i){mkq(pn,x,i)});pans.appendChild(pn);
+b.onclick=function(){Array.prototype.forEach.call(tabs.children,function(t,m){t.classList.toggle('on',m===k);pans.children[m].classList.toggle('on',m===k)})}});
+tabs.children[0].click();tally();
+/* számlálók */
+function cnt(id,n){var e=$(id),i=0,t=setInterval(function(){e.textContent=++i;if(i>=n)clearInterval(t)},40)}
+cnt('s1',D.length);cnt('s2',tot);cnt('s3',6);
+/* besuhanás minden irányból */
+var R=[['-90px','0'],['0','70px'],['90px','0'],['0','-70px']],rv=document.querySelectorAll('.rv');
+rv.forEach(function(e,i){var r=R[i%4];e.style.setProperty('--rx',r[0]);e.style.setProperty('--ry',r[1])});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});rv.forEach(function(e){io.observe(e)})}else rv.forEach(function(e){e.classList.add('in')});
+})();
+</script>
+</body>
+</html>
